@@ -1,0 +1,12 @@
+Practical project: Villa Booking Calculator
+Now combine what you learned into a small application.
+
+(Build this yourself)
+
+Project requirements:
+- Accept customer name.
+- Accept nightly villa price.
+- Accept number of nights.
+- Calculate total booking price.
+- Apply a discount when the booking qualifies.
+- Print a booking summary.
