@@ -1,0 +1,7 @@
+Requirements:
+- Store marks of 10 students.
+- Calculate total and average.
+- Find highest and lowest marks.
+- Count students who passed.
+- Display the results.
+  Beginner

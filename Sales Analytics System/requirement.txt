@@ -1,0 +1,7 @@
+Requirements:
+- Store daily sales for a month.
+- Calculate weekly and monthly revenue.
+- Find the best sales day.
+- Count days above a target.
+- Display sales in descending order.
+  Advanced 

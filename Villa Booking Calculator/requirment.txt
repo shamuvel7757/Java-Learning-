@@ -10,3 +10,12 @@ Project requirements:
 - Calculate total booking price.
 - Apply a discount when the booking qualifies.
 - Print a booking summary.
+
+------------------------------------------------
+Requirements:
+- Store booking prices in an array.
+- Search for a particular booking amount.
+- Sort bookings by price.
+- Calculate total revenue.
+- Find the highest-value booking.
+  Intermediate
