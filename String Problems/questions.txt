@@ -1,0 +1,8 @@
+Problem	Example	Main concept
+First non-repeating character	swiss → w	Frequency counting
+Remove duplicate characters	banana → ban	Set / frequency
+Reverse words	Java is fun → fun is Java	Split and reverse
+Count words	I love Java → 3	Split / scanning
+Remove spaces	Java is fun → Javaisfun	Character filtering
+Longest substring without repeating characters	abcabcbb → 3	Sliding window
+

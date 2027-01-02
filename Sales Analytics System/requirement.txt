@@ -5,3 +5,119 @@ Requirements:
 - Count days above a target.
 - Display sales in descending order.
   Advanced 
+
+
+  ----------------------------------------------------
+
+
+public class SalesAnalyticsSystem {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        // Using 30 days as a standard month (can be adjusted to 28, 30, or 31)
+        final int DAYS_IN_MONTH = 30;
+        double[] dailySales = new double[DAYS_IN_MONTH];
+
+        System.out.println("=== Sales Analytics System ===");
+        System.out.println("1. Enter daily sales manually");
+        System.out.println("2. Use sample data for quick testing");
+        System.out.print("Choose an option (1 or 2): ");
+        int choice = scanner.nextInt();
+
+        if (choice == 1) {
+            for (int i = 0; i < DAYS_IN_MONTH; i++) {
+                System.out.print("Enter sales for Day " + (i + 1) + ": ");
+                dailySales[i] = scanner.nextDouble();
+            }
+        } else {
+            // Sample data for 30 days
+            dailySales = new double[]{
+                1200, 1500, 980, 2100, 1750, 3200, 2800,
+                1400, 1650, 1100, 1900, 2300, 3500, 2950,
+                1300, 1250, 1600, 1850, 2200, 4100, 3100,
+                1550, 1450, 1700, 2000, 2400, 3600, 3300,
+                1800, 2500
+            };
+            System.out.println("\nLoaded sample sales data for 30 days.");
+        }
+
+        // 1. Calculate weekly and monthly revenue
+        System.out.println("\n--- Revenue Report ---");
+        double monthlyRevenue = calculateMonthlyRevenue(dailySales);
+        printWeeklyRevenue(dailySales);
+        System.out.printf("Total Monthly Revenue: ₹%.2f%n", monthlyRevenue);
+
+        // 2. Find the best sales day
+        int bestDayIndex = findBestSalesDayIndex(dailySales);
+        System.out.printf("\nBest Sales Day: Day %d (₹%.2f)%n", (bestDayIndex + 1), dailySales[bestDayIndex]);
+
+        // 3. Count days above a target
+        System.out.print("\nEnter target daily sales amount to check: ");
+        double target = scanner.nextDouble();
+        int daysAboveTarget = countDaysAboveTarget(dailySales, target);
+        System.out.println("Days above target (₹" + target + "): " + daysAboveTarget + " out of " + DAYS_IN_MONTH);
+
+        // 4. Display sales in descending order
+        System.out.println("\n--- Daily Sales (Descending Order) ---");
+        displaySalesDescending(dailySales);
+
+        scanner.close();
+    }
+
+    // Calculates total revenue for the entire month
+    public static double calculateMonthlyRevenue(double[] sales) {
+        double total = 0;
+        for (double amount : sales) {
+            total += amount;
+        }
+        return total;
+    }
+
+    // Breaks the month into 7-day chunks and prints each week's revenue
+    public static void printWeeklyRevenue(double[] sales) {
+        int week = 1;
+        for (int i = 0; i < sales.length; i += 7) {
+            double weeklyTotal = 0;
+            int endDay = Math.min(i + 7, sales.length);
+            for (int j = i; j < endDay; j++) {
+                weeklyTotal += sales[j];
+            }
+            System.out.printf("Week %d (Days %d-%d): ₹%.2f%n", week, (i + 1), endDay, weeklyTotal);
+            week++;
+        }
+    }
+
+    // Returns the 0-based index of the day with the highest sales
+    public static int findBestSalesDayIndex(double[] sales) {
+        int bestIndex = 0;
+        for (int i = 1; i < sales.length; i++) {
+            if (sales[i] > sales[bestIndex]) {
+                bestIndex = i;
+            }
+        }
+        return bestIndex;
+    }
+
+    // Counts how many days strictly exceeded the given target
+    public static int countDaysAboveTarget(double[] sales, double target) {
+        int count = 0;
+        for (double amount : sales) {
+            if (amount > target) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    // Sorts a copy of the array in descending order and displays it
+    public static void displaySalesDescending(double[] sales) {
+        // Clone the array so we don't mutate the original day-by-day order
+        double[] sorted = Arrays.copyOf(sales, sales.length);
+        Arrays.sort(sorted);
+
+        for (int i = sorted.length - 1; i >= 0; i--) {
+            System.out.printf("₹%.2f%n", sorted[i]);
+        }
+    }
+}
